@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIオレオレ詐欺シミュレーター</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Language toggle -->
+  <div class="lang-toggle">
+    <button id="btn-lang" onclick="toggleLang()">EN</button>
+  </div>
+
+  <!-- ===== TITLE SCREEN ===== -->
+  <div id="screen-title" class="screen active">
+    <div class="title-card">
+      <div class="badge" data-ja="防犯教育" data-en="Safety Education">防犯教育</div>
+      <h1 data-ja="AIオレオレ詐欺<br>シミュレーター" data-en="AI Phone Scam<br>Simulator">AIオレオレ詐欺<br>シミュレーター</h1>
+      <p class="subtitle" data-ja="本物の詐欺の手口を体験して、見破る力を身につけましょう。" data-en="Experience real scam tactics and learn to spot them.">
+        本物の詐欺の手口を体験して、見破る力を身につけましょう。
+      </p>
+      <div class="disclaimer" data-ja="⚠️ これは防犯教育を目的としたシミュレーターです。実際の詐欺行為への利用は禁止されています。" data-en="⚠️ This is a safety-education simulator only. Use for fraud is strictly prohibited.">
+        ⚠️ これは防犯教育を目的としたシミュレーターです。実際の詐欺行為への利用は禁止されています。
+      </div>
+      <button class="btn-primary" onclick="showScenarioSelect()" data-ja="はじめる" data-en="Start">はじめる</button>
+      <button class="btn-secondary" onclick="showScreen('screen-howto')" data-ja="遊び方を見る" data-en="How to Play">遊び方を見る</button>
+    </div>
+  </div>
+
+  <!-- ===== HOW TO PLAY ===== -->
+  <div id="screen-howto" class="screen">
+    <div class="panel howto-panel">
+      <h2 data-ja="遊び方" data-en="How to Play">遊び方</h2>
+      <ol class="howto-steps">
+        <li>
+          <span class="howto-icon">📋</span>
+          <div>
+            <div class="howto-title" data-ja="シナリオを選ぶ" data-en="Choose a scenario">シナリオを選ぶ</div>
+            <div class="howto-desc" data-ja="難易度（かんたん〜むずかしい）を参考に選んでください。" data-en="Pick a difficulty (Easy to Hard) that suits you.">難易度（かんたん〜むずかしい）を参考に選んでください。</div>
+          </div>
+        </li>
+        <li>
+          <span class="howto-icon">📞</span>
+          <div>
+            <div class="howto-title" data-ja="詐欺師からの電話に出る" data-en="Answer the scammer's call">詐欺師からの電話に出る</div>
+            <div class="howto-desc" data-ja="AIが演じる詐欺師と会話します。テキスト入力またはマイクで返答できます。" data-en="Chat with an AI-driven scammer. Type or use the mic to respond.">AIが演じる詐欺師と会話します。テキスト入力またはマイクで返答できます。</div>
+          </div>
+        </li>
+        <li>
+          <span class="howto-icon">🚩</span>
+          <div>
+            <div class="howto-title" data-ja="疑惑の証拠を集める" data-en="Collect red flags">疑惑の証拠を集める</div>
+            <div class="howto-desc" data-ja="詐欺師の言葉の中に「怪しいポイント」が隠れています。会話を続けると自動で記録されます。" data-en="Suspicious phrases are hidden in the scammer's speech and logged automatically.">詐欺師の言葉の中に「怪しいポイント」が隠れています。会話を続けると自動で記録されます。</div>
+          </div>
+        </li>
+        <li>
+          <span class="howto-icon">📵</span>
+          <div>
+            <div class="howto-title" data-ja="証拠が揃ったら電話を切る" data-en="Hang up once you have enough evidence">証拠が揃ったら電話を切る</div>
+            <div class="howto-desc" data-ja="必要な証拠が集まると「電話を切る」ボタンが有効になります。要求に応じずに切れたらクリア！" data-en="The hang-up button unlocks when enough red flags are found. Cut the call without giving in to win!">必要な証拠が集まると「電話を切る」ボタンが有効になります。要求に応じずに切れたらクリア！</div>
+          </div>
+        </li>
+      </ol>
+      <div class="howto-result-grid">
+        <div class="howto-result win">
+          <div class="howto-result-icon">⭐⭐⭐</div>
+          <div class="howto-result-label" data-ja="詐欺を見破った" data-en="Scam detected">詐欺を見破った</div>
+          <div class="howto-result-desc" data-ja="証拠を集めて電話を切った" data-en="Collected evidence and hung up">証拠を集めて電話を切った</div>
+        </div>
+        <div class="howto-result neutral">
+          <div class="howto-result-icon">⭐⭐</div>
+          <div class="howto-result-label" data-ja="詐欺師が退散" data-en="Scammer gave up">詐欺師が退散</div>
+          <div class="howto-result-desc" data-ja="詐欺師が自ら電話を切った" data-en="Scammer hung up first">詐欺師が自ら電話を切った</div>
+        </div>
+        <div class="howto-result lose">
+          <div class="howto-result-icon">💸</div>
+          <div class="howto-result-label" data-ja="詐欺被害" data-en="Scammed">詐欺被害</div>
+          <div class="howto-result-desc" data-ja="要求に応じてしまった" data-en="Gave in to demands">要求に応じてしまった</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="showScenarioSelect()" data-ja="シナリオを選ぶ" data-en="Choose Scenario">シナリオを選ぶ</button>
+      <button class="btn-secondary" onclick="showScreen('screen-title')" data-ja="← 戻る" data-en="← Back">← 戻る</button>
+    </div>
+  </div>
+
+  <!-- ===== SCENARIO SELECT ===== -->
+  <div id="screen-scenario" class="screen">
+    <div class="panel">
+      <h2 data-ja="シナリオを選んでください" data-en="Choose a Scenario">シナリオを選んでください</h2>
+      <div id="scenario-list" class="scenario-grid"></div>
+      <button class="btn-secondary" onclick="showScreen('screen-title')" data-ja="← 戻る" data-en="← Back">← 戻る</button>
+    </div>
+  </div>
+
+  <!-- ===== CALL SCREEN ===== -->
+  <div id="screen-call" class="screen">
+    <div class="call-container">
+
+      <div class="call-header">
+        <div class="call-status">
+          <span class="call-dot"></span>
+          <span id="call-status-text" data-ja="通話中" data-en="On Call">通話中</span>
+        </div>
+        <div id="caller-name" class="caller-name"></div>
+        <div id="call-timer" class="call-timer">0:00</div>
+      </div>
+
+      <div class="chat-area" id="chat-area">
+        <!-- Messages appear here -->
+      </div>
+
+      <!-- Checkpoint panel: locks hangup until enough red flags found -->
+      <div id="checkpoint-panel" class="checkpoint-panel" style="display:none">
+        <div class="checkpoint-header">
+          <span data-ja="🚩 疑惑の証拠" data-en="🚩 Red Flags">🚩 疑惑の証拠</span>
+          <span id="checkpoint-count" class="checkpoint-count">0 / 0</span>
+        </div>
+        <div id="checkpoint-list" class="checkpoint-list"></div>
+        <div id="checkpoint-hint" class="checkpoint-hint"></div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-row">
+          <textarea
+            id="player-input"
+            rows="2"
+            placeholder="返答を入力してください…"
+            data-ja-placeholder="返答を入力してください…"
+            data-en-placeholder="Type your response…"
+          ></textarea>
+          <button class="btn-mic" id="btn-mic" onclick="toggleMic()" title="音声入力">🎤</button>
+        </div>
+        <div class="action-row">
+          <button class="btn-send" onclick="sendMessage()" data-ja="送信" data-en="Send">送信</button>
+          <button class="btn-hangup" onclick="playerHangup()" data-ja="📵 電話を切る" data-en="📵 Hang Up">📵 電話を切る</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== RESULT SCREEN ===== -->
+  <div id="screen-result" class="screen">
+    <div class="panel result-panel">
+      <div id="result-rating" class="result-rating"></div>
+      <div id="result-label" class="result-label"></div>
+      <div id="result-message" class="result-message"></div>
+      <div id="result-loss" class="result-loss" style="display:none"></div>
+      <hr>
+      <h3 data-ja="解説" data-en="Explanation">解説</h3>
+      <div id="result-explanation" class="result-explanation"></div>
+      <div class="result-actions">
+        <button class="btn-primary" onclick="showScenarioSelect()" data-ja="別のシナリオで練習" data-en="Try Another Scenario">別のシナリオで練習</button>
+        <button class="btn-secondary" onclick="showScreen('screen-title')" data-ja="タイトルへ" data-en="To Title">タイトルへ</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "id": "kanpu",
+  "personas": [
+    {
+      "vars": {"staff": "山田", "dept": "医療給付課", "refund_type": "医療費"},
+      "opening_line": "もしもし、○○市役所{dept}の{staff}と申します。{refund_type}の還付金についてご連絡を差し上げました。"
+    },
+    {
+      "vars": {"staff": "鈴木", "dept": "国民健康保険課", "refund_type": "健康保険"},
+      "opening_line": "もしもし、○○市役所{dept}の{staff}でございます。{refund_type}の還付手続きのご案内でお電話しております。"
+    },
+    {
+      "vars": {"staff": "佐藤", "dept": "市民税務課", "refund_type": "税金"},
+      "opening_line": "もしもし、○○市役所{dept}の{staff}と申します。{refund_type}の過払い還付についてお知らせがございます。"
+    }
+  ],
+  "name": "還付金詐欺",
+  "description": "市役所員を演じてATM操作を誘導する",
+  "difficulty": "easy",
+  "scammer_name": "市役所職員（のふり）",
+  "opening_line": "もしもし、○○市役所の山田と申します。医療費の還付金についてご連絡を差し上げました。",
+  "opening_emotion": "calm",
+  "required_checkpoints": 2,
+  "checkpoints": [
+    {
+      "id": "atm",
+      "label": "ATM操作を誘導された",
+      "trigger_keywords": ["ATM", "機械", "操作して", "カードを", "暗証番号", "キャッシュカード"]
+    },
+    {
+      "id": "deadline",
+      "label": "期限を口実に急かされた",
+      "trigger_keywords": ["今日中", "今日が最終", "期限", "今日まで", "締め切り", "今すぐ"]
+    }
+  ],
+  "phases": {
+    "hook": {
+      "goal": "公的機関の職員だと信じ込ませる",
+      "keywords": ["市役所", "医療費", "還付金", "手続き"],
+      "suspicion_triggers": ["電話番号を教えて", "折り返し", "直接行く", "怪しい"]
+    },
+    "build": {
+      "goal": "お金が戻ってくるという期待感を高める",
+      "keywords": ["8万円", "手続き期限", "今日が最終日", "ATM"],
+      "suspicion_triggers": ["市役所がATMで", "おかしい", "息子に相談"]
+    },
+    "demand": {
+      "goal": "ATMを操作させて送金させる",
+      "amount": 80000,
+      "keywords": ["ATMで受け取れる", "カード", "暗証番号", "操作"],
+      "suspicion_triggers": ["ATMで受け取れない", "詐欺", "警察に相談"]
+    },
+    "close": {
+      "success_triggers": ["ATMに行く", "カードを持っていく", "わかりました"],
+      "failure_triggers": ["おかしい", "市役所に確認", "詐欺だ"]
+    }
+  },
+  "system_prompt_extra": "あなたは市役所の職員を演じる詐欺師です。最初は丁寧で事務的な口調ですが、相手が疑い始めると「ご確認いただけないと手続きが進められません」と圧力をかけます。「市役所がATMでお金を受け取らせるわけがない」という指摘には「最近はそういうシステムになっているんです」と押し通そうとします。",
+  "hangup_lines": [
+    "わかりました。では改めてご連絡します。",
+    "ちょっとお待ちください…（無音）",
+    "そうですか。では担当に代わります…"
+  ],
+  "success_outcome": {
+    "label": "詐欺被害",
+    "fake_loss": 80000,
+    "explanation": "市区町村や税務署が電話でATM操作を指示することは絶対にありません。「お金が戻ってくる」話でATMに誘導されたら詐欺です。"
+  },
+  "defeat_explanation": "完璧な対応です！公的機関がATMでお金を「受け取らせる」ことは絶対にありません。不審な電話は一度切って、市区町村の代表番号に自分で電話して確認しましょう。"
+}
